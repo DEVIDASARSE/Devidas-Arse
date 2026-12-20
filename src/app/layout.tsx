@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Applies the visitor's saved Motion choice before anything animates (no flash, no race with effects). */}
         <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.motion=localStorage.getItem('da-motion')==='off'?'off':'on'}catch(e){}" }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <noscript><style>{".loader,.curtain{display:none!important}"}</style></noscript>
         <Loader />
         <Curtain />
