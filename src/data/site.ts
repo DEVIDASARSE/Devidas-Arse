@@ -1,11 +1,13 @@
 export type Project = { slug: string; title: string; blurb: string; stack: string[]; image?: string; href?: string };
 export type Certificate = { blurb?: string; featured?: boolean; id: string; title: string; issuer: string; date?: string; image: string; credentialId?: string; verifyUrl?: string };
 /** Give a video either `src` (file in /public/videos) or `drive` (paste the Google Drive share link or file ID; file must be shared "Anyone with the link"). */
-export type Video = { id: string; title: string; platform: string; ratio: "16:9" | "9:16"; tag: string; length?: string; src?: string; drive?: string; poster?: string };
+export type Ratio = "16:9" | "9:16" | "4:5" | "1:1";
+export type Video = { id: string; title: string; platform: string; ratio: Ratio; tag: string; length?: string; src?: string; srcWebm?: string; drive?: string; youtube?: string; poster?: string; /** short muted loop played on hover, like a GIF */ preview?: string };
 
 export const site = {
   name: "Devidas Arse",
-  url: "https://devidasarse.com",
+  // Set NEXT_PUBLIC_SITE_URL to your real domain on Vercel (canonical URLs, sitemap and schema depend on it).
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, ""),
   email: "devidasarse25@gmail.com",
   location: "Bhopal, Madhya Pradesh, India",
   // Resume lives in /public/resume.pdf. Set reelUrl to a /public file path if you have a separate showreel.
@@ -48,7 +50,6 @@ export const site = {
     { id: "jobready", featured: true, title: "Job Ready Cohort — Certificate of Completion", issuer: "Sheryians Coding School", date: "22 Sep 2025", image: "/images/certs/jobready.webp", credentialId: "2715b706", blurb: "Covered Frontend Development, Data Structures & Algorithms, Backend Development and DevOps (CI/CD, Docker, Kubernetes), plus Aptitude & Reasoning, with multiple real projects." },
     { id: "sheryians", title: "ReImagine a Web Development Based National Level Hackathon — Participation", issuer: "Sheryians Coding School", date: "4–5 Sep 2024", image: "/images/certs/sheryians.webp" },
     { id: "servicenow", title: "Micro-Certification: Welcome to ServiceNow", issuer: "ServiceNow", date: "21 Apr 2025", image: "/images/certs/servicenow.webp" },
-    { id: "codechef", title: "Learn C++ — Certificate of Completion", issuer: "CodeChef", date: "26 May 2023", image: "/images/certs/codechef.webp", credentialId: "c334f60", verifyUrl: "https://www.codechef.com/certificates/verify" },
     { id: "sih", title: "SIH 2023 Internal Hackathon — Participation", issuer: "Technocrats Institute of Technology", date: "13–14 Sep 2023", image: "/images/certs/sih.webp" },
     { id: "azure", title: "Azure Data Fundamentals — Attendance and Completion", issuer: "Microsoft Learn Student Ambassadors event", image: "/images/certs/azure.webp" },
   ] as Certificate[],
@@ -71,16 +72,17 @@ export const site = {
     process: ["Brief", "Rough cut", "Fine cut", "Colour & sound", "Export"],
     // Paste Google Drive share links (file must be "Anyone with the link"). Rename titles freely.
     films: [
-      { id: "f1", title: "Long-form edit 01", platform: "16:9", ratio: "16:9", tag: "Edit", drive: "https://drive.google.com/file/d/1VV0u4kxj_pW0CLM0_It_2gamvq4dx10y/view?usp=drivesdk" },
-      { id: "f2", title: "Long-form edit 02", platform: "16:9", ratio: "16:9", tag: "Edit", drive: "https://drive.google.com/file/d/1hqIHWXRjU_lUD_O1WeJZTQUBuKVWi0ZG/view?usp=drivesdk" },
-      { id: "f3", title: "Long-form edit 03", platform: "16:9", ratio: "16:9", tag: "Edit", drive: "https://drive.google.com/file/d/1c01OxKsBiEfdd9HBmbnc-3mcGEbpdmWA/view?usp=drivesdk" },
-      { id: "f4", title: "Long-form edit 04", platform: "16:9", ratio: "16:9", tag: "Edit", drive: "https://drive.google.com/file/d/1S90Z6YvW13Mei9hUit6PSxuG8RYDblNz/view?usp=drivesdk" },
+      { id: "f1", title: "Cinematic Edit", platform: "16:9", ratio: "16:9", tag: "Edit", length: "00:33", drive: "https://drive.google.com/file/d/1VV0u4kxj_pW0CLM0_It_2gamvq4dx10y/view", src: "/videos/f1.mp4", preview: "/previews/f1.mp4", poster: "/previews/f1.jpg" },
+      { id: "f2", title: "Promo Cut", platform: "16:9", ratio: "16:9", tag: "Edit", length: "00:19", drive: "https://drive.google.com/file/d/1hqIHWXRjU_lUD_O1WeJZTQUBuKVWi0ZG/view", src: "/videos/f2.mp4", preview: "/previews/f2.mp4", poster: "/previews/f2.jpg" },
+      { id: "f3", title: "Story Edit", platform: "16:9", ratio: "16:9", tag: "Edit", length: "00:26", drive: "https://drive.google.com/file/d/1S90Z6YvW13Mei9hUit6PSxuG8RYDblNz/view", src: "/videos/f3.mp4", preview: "/previews/f3.mp4", poster: "/previews/f3.jpg" },
     ] as Video[],
     reels: [
-      { id: "r1", title: "Reel 01", platform: "9:16", ratio: "9:16", tag: "Reel", drive: "https://drive.google.com/file/d/1WHe-nXGxdvj4otcUkkNUZnlG8paOS8OG/view?usp=drivesdk" },
-      { id: "r2", title: "Reel 02", platform: "9:16", ratio: "9:16", tag: "Reel", drive: "https://drive.google.com/file/d/1q4t41iPA7Ko71-H75eZ3sfvzcrKoFu2C/view?usp=drivesdk" },
-      { id: "r3", title: "Reel 03", platform: "9:16", ratio: "9:16", tag: "Reel", drive: "https://drive.google.com/file/d/1Pd9180JuU8r8LT6FX4kqzWMHaCC3omSw/view?usp=drivesdk" },
-      { id: "r4", title: "Reel 04", platform: "9:16", ratio: "9:16", tag: "Reel", drive: "https://drive.google.com/file/d/1DxPnnE4cGhnMZX5UYj-lqjvp4usNfxwd/view?usp=drivesdk" },
+      { id: "r1", title: "Bridal Story", platform: "9:16", ratio: "9:16", tag: "Wedding", length: "00:37", drive: "https://drive.google.com/file/d/1r4zZCvCvjJNwaaPkhd9mGK25hHA17Xj9/view", src: "/videos/r1.mp4", preview: "/previews/r1.mp4", poster: "/previews/r1.jpg" },
+      { id: "r2", title: "Classroom Promo", platform: "9:16", ratio: "9:16", tag: "Promo", length: "00:48", drive: "https://drive.google.com/file/d/1oW9WiN9PcH6ckDCT6sxnl_AaduRKaaZh/view", src: "/videos/r2.mp4", preview: "/previews/r2.mp4", poster: "/previews/r2.jpg" },
+      { id: "r3", title: "On-location Vlog", platform: "9:16", ratio: "9:16", tag: "Vlog", length: "00:30", drive: "https://drive.google.com/file/d/1z7h1xglLg96J13csQx2Y3LKWfNdFbIg6/view", src: "/videos/r3.mp4", preview: "/previews/r3.mp4", poster: "/previews/r3.jpg" },
+      { id: "r4", title: "Brand Story", platform: "9:16", ratio: "9:16", tag: "Brand", length: "00:38", drive: "https://drive.google.com/file/d/1TWCilUqNVI3cw8Konkj822X_miRbqnW1/view", src: "/videos/r4.mp4", preview: "/previews/r4.mp4", poster: "/previews/r4.jpg" },
+      { id: "r5", title: "Creator Reel", platform: "9:16", ratio: "9:16", tag: "Reel", length: "00:50", drive: "https://drive.google.com/file/d/1_WWlbiEoqqViqUcgiWmGFAP5iO9q0Csm/view", src: "/videos/r5.mp4", preview: "/previews/r5.mp4", poster: "/previews/r5.jpg" },
+      { id: "r6", title: "Short Story", platform: "9:16", ratio: "9:16", tag: "Reel", length: "00:23", drive: "https://drive.google.com/file/d/1c01OxKsBiEfdd9HBmbnc-3mcGEbpdmWA/view", src: "/videos/r6.mp4", preview: "/previews/r6.mp4", poster: "/previews/r6.jpg" },
     ] as Video[],
   },
 };

@@ -15,7 +15,7 @@ export default function MotionToggle() {
     try { localStorage.setItem("da-motion", next ? "on" : "off"); } catch { /* ignore */ }
   };
   return (
-    <button type="button" className="motion mono" onClick={toggle} aria-pressed={on} aria-label="Toggle motion effects" data-cursor={on ? "Pause" : "Play"}>
+    <button type="button" className="motion mono" onClick={toggle} aria-pressed={on} data-cursor={on ? "Pause" : "Play"}>
       <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">{on ? <path d="M2 1v8M8 1v8" stroke="currentColor" strokeWidth="1.6" /> : <path d="M2 1l7 4-7 4z" fill="currentColor" />}</svg>
       MOTION {on ? "ON" : "OFF"}
     </button>

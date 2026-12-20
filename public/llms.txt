@@ -1,0 +1,16 @@
+# Devidas Arse
+
+> Portfolio of Devidas Arse, a full stack developer (MERN, Next.js, Socket.IO) and video editor based in Bhopal, Madhya Pradesh, India. B.Tech Computer Science Engineering (AI & ML), Technocrats Institute of Technology, 2022–2026. Open to internship, full-time and remote/on-site roles.
+
+## Pages
+- [Developer portfolio](/): projects, skills, education, certificates and contact.
+- [Video editing portfolio](/edit): long-form edits, reels, services and workflow.
+
+## Profiles
+- [GitHub](https://github.com/DEVIDASARSE)
+- [LinkedIn](https://linkedin.com/in/Devidasarse)
+- [YouTube](https://youtube.com/@hostelse01)
+- [Instagram](https://instagram.com/arsedevidas)
+
+## Contact
+devidasarse25@gmail.com

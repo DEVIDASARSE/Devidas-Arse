@@ -7,7 +7,7 @@ export default function ModeSwitch({ mode }: { mode: "dev" | "edit" }) {
     <Link
       href={target}
       className={`switch mono ${mode === "edit" ? "is-edit" : ""}`}
-      aria-label={mode === "dev" ? "Switch to the video editor portfolio" : "Switch to the developer portfolio"}
+      aria-label={`DEV EDIT: switch to the ${mode === "dev" ? "video editor" : "developer"} portfolio`}
       data-cursor="Switch"
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -16,7 +16,7 @@ export default function ModeSwitch({ mode }: { mode: "dev" | "edit" }) {
       }}
     >
       <i className="thumb" aria-hidden="true" />
-      <span className={mode === "dev" ? "on" : ""}>DEV</span>
+      <span className={mode === "dev" ? "on" : ""}>DEV</span>{" "}
       <span className={mode === "edit" ? "on" : ""}>EDIT</span>
     </Link>
   );

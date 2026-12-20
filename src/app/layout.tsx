@@ -1,3 +1,4 @@
+import WaterButtons from "@/components/WaterButtons";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
@@ -7,49 +8,39 @@ import "./globals.css";
 import Loader from "@/components/Loader";
 import Curtain from "@/components/Curtain";
 import SmoothScroll from "@/components/SmoothScroll";
-import Cursor from "@/components/Cursor";
 import ScrollProgress from "@/components/ScrollProgress";
-import ChatWidget from "@/components/ChatWidget";
-import ClickSpark from "@/components/ClickSpark";
 import MotionToggle from "@/components/MotionToggle";
+import Extras from "@/components/Extras";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Devidas Arse — Full Stack Developer & Video Editor", template: "%s — Devidas Arse" },
   description: "Portfolio of Devidas Arse, a full stack developer and video editor based in Bhopal, India.",
-  openGraph: { type: "website", siteName: site.name, images: [{ url: "/images/portrait.webp", width: 1000, height: 750, alt: "Devidas Arse" }] },
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#0A0A0B", colorScheme: "dark" };
-
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}/images/portrait.webp`,
-  jobTitle: "Full Stack Developer and Video Editor",
-  sameAs: site.socials.map((s) => s.href),
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Technocrats Institute of Technology" },
-  address: { "@type": "PostalAddress", addressLocality: "Bhopal", addressRegion: "Madhya Pradesh", addressCountry: "IN" },
-};
+export const viewport: Viewport = { themeColor: "#0A0A0B", colorScheme: "dark", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Applies the visitor's saved Motion choice before anything animates (no flash, no race with effects). */}
+        <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.motion=localStorage.getItem('da-motion')==='off'?'off':'on'}catch(e){}" }} />
+      </head>
       <body>
         <noscript><style>{".loader,.curtain{display:none!important}"}</style></noscript>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
         <Loader />
         <Curtain />
         <SmoothScroll />
         <ScrollProgress />
-        <Cursor />
         {children}
-        <ChatWidget />
         <MotionToggle />
-        <ClickSpark />
+        <Extras />
+        <WaterButtons />
       </body>
     </html>
   );

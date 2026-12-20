@@ -12,7 +12,7 @@ export default function Parallax({ children, className }: { children: ReactNode;
     gsap.utils.toArray<HTMLElement>("[data-speed]", el).forEach((n) =>
       gsap.to(n, { yPercent: parseFloat(n.dataset.speed!) * 100, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } }));
     gsap.utils.toArray<HTMLElement>("[data-fade]", el).forEach((n) =>
-      gsap.to(n, { opacity: 0.28, y: -30, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "+=75%", scrub: true } }));
+      gsap.to(n, { opacity: 0.6, y: -20, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "+=75%", scrub: true } }));
     if (!finePointer()) return;
     const follow = el.querySelector<HTMLElement>("[data-follow]");
     gsap.set(follow, { xPercent: -50, yPercent: -50 });

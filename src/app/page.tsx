@@ -10,13 +10,18 @@ import Marquee from "@/components/Marquee";
 import Tilt from "@/components/Tilt";
 import Stats from "@/components/Stats";
 import Halftone from "@/components/Halftone";
+import Orb3D from "@/components/Orb3D";
+import TagSphere from "@/components/TagSphere";
 import ContactBlock from "@/components/ContactBlock";
+import JsonLd from "@/components/JsonLd";
+import { homeGraph } from "@/lib/schema";
 import { site, stackCount } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Devidas Arse — Full Stack Developer (MERN, Next.js) & Video Editor, Bhopal" },
+  title: { absolute: "Devidas Arse | Full Stack Developer & Video Editor, Bhopal" },
   description: "Devidas Arse is a full stack developer (MERN, Next.js, Socket.io, Supabase) and video editor in Bhopal, India. See projects, certificates and contact details.",
   alternates: { canonical: "/" },
+  openGraph: { title: "Devidas Arse — Full Stack Developer & Video Editor", description: "MERN and Next.js projects, certificates and contact details of Devidas Arse, Bhopal.", url: "/" },
 };
 
 const nav = [
@@ -26,28 +31,41 @@ const nav = [
 
 const chips: [string, string, number][] = [["MERN", "p1", 46], ["Next.js", "p2", -34], ["Socket.IO", "p3", 62], ["GSAP", "p4", -52], ["Premiere Pro", "p5", -28]];
 
+const faqs: [string, string][] = [
+  ["Who is Devidas Arse?", "Devidas Arse is a full stack developer and video editor from Bhopal, India, with a B.Tech in Computer Science Engineering (AI & ML)."],
+  ["What does Devidas build?", "MERN and Next.js applications, real-time features with Socket.IO, REST APIs and animated interfaces, plus reels and long-form video edits."],
+  ["Where is Devidas based?", "Bhopal, Madhya Pradesh, India. He is open to remote and on-site work."],
+  ["What is his education?", "B.Tech in Computer Science Engineering (AI & ML) at Technocrats Institute of Technology, Bhopal, 2022–2026, CGPA 7.66."],
+  ["Is Devidas available for hire?", `He is open to ${site.openTo.toLowerCase()} roles. Use the contact form or email ${site.email}.`],
+];
+
 const story = [
   ["01", "Build", "MERN and Next.js products with Socket.IO real-time features, REST APIs and Supabase, from database design to polished, animated interfaces."],
   ["02", "Cut", "Video editing in Premiere Pro, Filmora and CapCut: reels, YouTube long-form and promos paced for retention."],
-  ["03", "Learn", "B.Tech CSE (AI & ML), CGPA 7.66, with strong DSA and OOP foundations, national-level hackathons and certifications from Sheryians, CodeChef and ServiceNow."],
+  ["03", "Learn", "B.Tech CSE (AI & ML), CGPA 7.66, with strong DSA and OOP foundations, national-level hackathons and certifications from Sheryians, ServiceNow and Microsoft Learn."],
 ];
 
 export default function Home() {
   const all = Object.values(site.stack).flat();
   return (
     <div id="top" className="page mode-dev">
+      <JsonLd data={homeGraph()} />
       <Header mode="dev" links={nav} />
       <Reveal>
         <main>
           <Parallax className="hero" >
             <div className="hero-lines" aria-hidden="true" />
             <div className="spot" data-follow aria-hidden="true" />
+            <Orb3D shape="sphere" className="hero-orb" trigger=".hero" />
             <p className="corner tl mono" data-reveal><b className="dot">●</b> FULL STACK. EDITOR. BUILDER.</p>
             <p className="corner tr mono" data-reveal>BASED IN INDIA · BHOPAL</p>
             <div className="corner ml mono" data-reveal><p className="dot">01 / PRESENCE</p><p className="plus dot">+</p><ul><li>DEVELOPMENT</li><li>VIDEO EDITING</li><li>AI &amp; AUTOMATION</li></ul></div>
             <div className="stage">
               <div className="portrait-wrap" data-depth="-14" data-tilt>
-                <div className="portrait"><Halftone src="/images/portrait.webp" label="Portrait of Devidas Arse" trigger=".hero" /></div>
+                <div className="portrait">
+                  <Halftone src="/images/portrait.webp" label="Portrait of Devidas Arse" trigger=".hero" />
+                  <noscript><Image src="/images/portrait.webp" alt="Portrait of Devidas Arse" fill priority sizes="(min-width:768px) 520px, 80vw" className="object-cover" style={{ objectPosition: "50% 20%" }} /></noscript>
+                </div>
                 <ul className="chips" data-reveal aria-hidden="true">
                   {chips.map(([t, pos, d]) => <li key={t} className={`chip-f ${pos}`} data-depth={d}><span className="glass mono"><i />{t}</span></li>)}
                 </ul>
@@ -57,8 +75,8 @@ export default function Home() {
                 </svg>
               </div>
               <SplitText as="h1" className="name" italic={[1]}>Devidas Arse</SplitText>
-              <p className="lede" data-reveal data-fade>MERN &amp; Next.js developer building real-time, full-stack products with animated interfaces, and editing video on the side.</p>
-              <div className="cta-row" data-reveal data-fade>
+              <p className="lede" data-reveal>MERN &amp; Next.js developer building real-time, full-stack products with animated interfaces, and editing video on the side.</p>
+              <div className="cta-row" data-reveal>
                 <Magnetic><Btn href="#projects" variant="main" arrow="dn" cursor="Explore">Explore my work</Btn></Magnetic>
                 {site.resumeUrl && <Btn href={site.resumeUrl} variant="ghost" arrow="dn" download external={false}>Resume</Btn>}
                 <Btn href="#contact" variant="link" arrow="ur">Start a conversation</Btn>
@@ -109,6 +127,17 @@ export default function Home() {
             </div>
           </section>
 
+
+          <section className="sec">
+            <div className="wrap faq">
+              <p className="eyebrow mono" data-reveal>FAQ</p>
+              <SplitText as="h2" className="h2 mt-4" italic={[0]}>Quick answers</SplitText>
+              <div className="mt-10" data-reveal>
+                {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p className="muted">{a}</p></details>)}
+              </div>
+            </div>
+          </section>
+
           <section id="projects" className="sec">
             <div className="wrap">
               <p className="eyebrow mono" data-reveal>Selected work</p>
@@ -148,8 +177,11 @@ export default function Home() {
             <div className="wrap">
               <p className="eyebrow mono" data-reveal>Skills</p>
               <SplitText className="h2 mt-4" italic={[3]}>The stack I work with</SplitText>
-              <div className="mern mt-12" data-reveal>
-                {site.highlights.map(([k, v]) => <div key={v} className="mern-c"><span className="serif">{k}</span><p className="mono">{v}</p></div>)}
+              <div className="skills-3d mt-12">
+                <div className="mern" data-reveal>
+                  {site.highlights.map(([k, v]) => <div key={v} className="mern-c lg-card"><span className="serif">{k}</span><p className="mono">{v}</p></div>)}
+                </div>
+                <div data-reveal><TagSphere items={[...new Set([...site.highlights.map(([, v]) => v), ...all])].slice(0, 26)} /></div>
               </div>
               <div className="mt-8 grid gap-5 md:grid-cols-2">
                 {Object.entries(site.stack).map(([group, items], i) => (
@@ -185,7 +217,7 @@ export default function Home() {
                   </article>
                 </Tilt>
               ))}
-              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
                 {site.certificates.filter((c) => !c.featured).map((c) => (
                   <Tilt key={c.id} data-reveal max={4}>
                     <article className="card zoom">

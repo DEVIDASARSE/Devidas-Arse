@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 
 const timecode = (s: number) => `00:00:0${Math.floor(s)}:${String(Math.floor((s % 1) * 24)).padStart(2, "0")}`;
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = () => document.documentElement.dataset.motion === "off";
 
 export default function Curtain() {
   const root = useRef<HTMLDivElement>(null);

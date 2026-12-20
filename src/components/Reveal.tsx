@@ -1,22 +1,34 @@
 "use client";
-import { useRef, type ReactNode } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { prefersReduced, whenLoaded } from "@/lib/loaded";
+import { useEffect, useRef, type ReactNode } from "react";
+import { ScrollTrigger } from "@/lib/gsap";
+import { whenLoaded } from "@/lib/loaded";
 
+/**
+ * Reveals [data-reveal] blocks and .split headings once they scroll into view.
+ * One IntersectionObserver + CSS transitions (no per-element GSAP), and content stays
+ * visible if JavaScript or the observer is unavailable: hiding only starts when <html> has the "js" class.
+ */
 export default function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
-  useGSAP((_, contextSafe) => {
-    if (prefersReduced() || !contextSafe) return;
-    const run = contextSafe(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal]", root.current).forEach((el) => {
-        gsap.from(el, { y: 40, opacity: 0, filter: "blur(8px)", duration: 1, ease: "power3.out", clearProps: "filter", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-      });
-    });
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    document.documentElement.classList.add("js");
+    // Every h1–h5 that isn't already a word-split heading gets the luxury mask reveal (.hx).
+    el.querySelectorAll<HTMLElement>("h1, h2, h3, h4, h5").forEach((h) => { if (!h.classList.contains("split") && !h.closest(".split, .chat, [data-no-hx]")) h.classList.add("hx"); });
+    const targets = [...el.querySelectorAll<HTMLElement>("[data-reveal], .split, .hx")];
+    const show = (t: HTMLElement) => { t.classList.add("in"); setTimeout(() => t.classList.add("done"), 1400); };
+    let io: IntersectionObserver | undefined;
+    const run = () => {
+      if (!("IntersectionObserver" in window)) return targets.forEach(show);
+      io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); io?.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      targets.forEach((t) => io!.observe(t));
+    };
     const off = whenLoaded(run);
-    // Images and fonts shift layout after first paint; recompute trigger positions.
-    const refresh = () => ScrollTrigger.refresh();
+    const failsafe = setTimeout(() => targets.forEach(show), 9000); // never leave content hidden
+    const refresh = () => ScrollTrigger.refresh(); // fonts/images shift layout after first paint
     if (document.readyState === "complete") refresh(); else window.addEventListener("load", refresh, { once: true });
-    return () => { off(); window.removeEventListener("load", refresh); };
-  }, { scope: root });
+    return () => { off(); io?.disconnect(); clearTimeout(failsafe); window.removeEventListener("load", refresh); };
+  }, []);
   return <div ref={root} className={className}>{children}</div>;
 }
